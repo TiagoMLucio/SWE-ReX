@@ -270,7 +270,12 @@ class BashSession(Session):
         else:
             # Interactive command.
             # For some reason, this often times enables echo mode within the shell.
+            trailing = output[len(output.rstrip()) :]
             output = output.lstrip().removeprefix(action.command).strip()
+            # keep the prompt the program stopped at, with the spacing the terminal used;
+            # the PS1 is our own marker and must never leak into the output
+            if expect_index < len(action.expect):
+                output += trailing + _strip_control_chars(self.shell.after)
 
         return BashObservation(output=output, exit_code=0, expect_string=matched_expect_string)
 
