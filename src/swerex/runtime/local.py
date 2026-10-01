@@ -247,7 +247,8 @@ class BashSession(Session):
         the PS1 and don't attempt to get the exit code.
         """
         assert self.shell is not None
-        self.shell.sendline(action.command)
+        if action.command:
+            self.shell.sendline(action.command)
         expect_strings = action.expect + [self._ps1]
         try:
             expect_index = self.shell.expect(expect_strings, timeout=action.timeout)  # type: ignore
