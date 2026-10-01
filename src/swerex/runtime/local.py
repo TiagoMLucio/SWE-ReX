@@ -254,7 +254,9 @@ class BashSession(Session):
             matched_expect_string = expect_strings[expect_index]
         except pexpect.TIMEOUT as e:
             msg = f"timeout after {action.timeout} seconds while running command {action.command!r}"
-            raise CommandTimeoutError(msg) from e
+            exc = CommandTimeoutError(msg)
+            exc.extra_info = {"output": _strip_control_chars(self.shell.before or "")}
+            raise exc from e
         output: str = _strip_control_chars(self.shell.before)  # type: ignore
         if action.is_interactive_quit:
             assert not action.is_interactive_command
@@ -313,7 +315,9 @@ class BashSession(Session):
             matched_expect_string = expect_strings[expect_index]
         except pexpect.TIMEOUT as e:
             msg = f"timeout after {action.timeout} seconds while running command {action.command!r}"
-            raise CommandTimeoutError(msg) from e
+            exc = CommandTimeoutError(msg)
+            exc.extra_info = {"output": _strip_control_chars(self.shell.before or "")}
+            raise exc from e
         output: str = _strip_control_chars(self.shell.before)  # type: ignore
 
         # Part 3: Get the exit code
