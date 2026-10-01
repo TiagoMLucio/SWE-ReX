@@ -152,6 +152,7 @@ class BashSession(Session):
             f"export PS1='{self._ps1}'",
             "export PS2=''",
             "export PS0=''",
+            "export -n PS1 PS2 PS0",
         ]
 
     async def start(self) -> CreateBashSessionResponse:
